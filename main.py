@@ -18,6 +18,8 @@ def main():
 
     parser = argparse.ArgumentParser(description="Chatbot")
     parser.add_argument("user_prompt", type=str, help="User prompt")
+    parser.add_argument("--verbose", action="store_true", help="Enable verbose output")
+
     args = parser.parse_args()
 
     messages = [
@@ -31,13 +33,16 @@ def main():
 
     if response.usage is None:
         raise RuntimeError("API erques likely failed. Check codebase, prompt or token usage before continuing")
-    promt_tokens_used = response.usage.prompt_tokens
+    prompt_tokens_used = response.usage.prompt_tokens
     completion_tokens_used = response.usage.completion_tokens
 
 
-    token_usage_msg = f"Prompt tokens: {promt_tokens_used} \nResponse tokens: {completion_tokens_used}"
+    token_usage_msg = f"Prompt tokens: {prompt_tokens_used} \nResponse tokens: {completion_tokens_used}"
 
-    print(token_usage_msg)
+    if args.verbose:
+        print(f"User prompt: {args.user_prompt}")
+        print(token_usage_msg)
+
     print(response.choices[0].message.content)
 
 
