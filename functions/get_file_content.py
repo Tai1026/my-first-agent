@@ -15,7 +15,7 @@ def get_file_content(working_directory: str, file_path: str) -> str:
             return f'  Error: Cannot list "{file_path}" as it is outside the permitted working directory\n'
 
         if not os.path.isfile(target_dir):
-            return f'  Error: File not found o is not a regular file: "{file_path}"\n'
+            return f'  Error: File not found or is not a regular file: "{file_path}"\n'
 
         with open(target_dir, "r") as f:
             file_content_string = f.read(MAX_CHARS)
