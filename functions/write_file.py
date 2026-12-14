@@ -1,6 +1,29 @@
 import os
 
 
+schema_write_file = {
+    "type": "function",
+    "function": {
+        "name": "write_file",
+        "description": "Overwrites or writes file content based on the provided content",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "File path to the file to overwrite, relative to the working directory. If no file exists with the file path name, write a new file instead",
+                },
+                "content": {
+                    "type": "string",
+                    "description": "Content to overwrite the file with",
+                }
+            },
+            "required": ["file_path", "content"],
+        },  
+    },
+}
+
+
 def write_file(working_directory: str, file_path: str, content: str) -> str:
 
     try:

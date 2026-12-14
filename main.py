@@ -50,11 +50,13 @@ def main():
 
     message = response.choices[0].message
 
-    for tool_call in message.tool_calls:
-        function_args = json.loads(tool_call.function.arguments or "{}")
-        print(f"Calling funtion: {tool_call.function.name}({function_args})")
+    if message.tool_calls:    
+        for tool_call in message.tool_calls:
+            function_args = json.loads(tool_call.function.arguments or "{}")
+            print(f"Calling function: {tool_call.function.name}({function_args})")
 
-    print(response.choices[0].message.content)
+    if not message.tool_calls:
+        print(message.content)
 
 
 if __name__ == "__main__":
